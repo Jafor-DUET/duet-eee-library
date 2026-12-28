@@ -1,70 +1,102 @@
 
-const semesterTabs = document.querySelectorAll("[data-semester]");
-const content = document.getElementById("materials-container");
-const searchInput = document.getElementById("search-input");
+document.addEventListener("DOMContentLoaded", () => {
+  const results = document.getElementById("libraryResults");
+  const searchInput = document.getElementById("searchInput");
+  const resultCount = document.getElementById("resultCount");
+  const emptyState = document.getElementById("emptyState");
+  const tabs = document.querySelectorAll(".tab");
 
-let activeSemester = "11";
+  let activeSemester = "all";
 
-function renderMaterials() {
-  if (!content) return;
+  function renderLibrary() {
+    results.innerHTML = "";
 
-  const query = searchInput?.value.toLowerCase() || "";
+    const query = searchInput.value.trim().toLowerCase();
 
-  const filtered = library.filter(item => {
-    const matchesSemester = item.semester === activeSemester;
-    const matchesSearch =
-      item.code.toLowerCase().includes(query) ||
-      item.name.toLowerCase().includes(query);
+    const filtered = library.filter(course => {
+      const semesterMatch =
+        activeSemester === "all" ||
+        course.semester === activeSemester;
 
-    return matchesSemester && matchesSearch;
-  });
+      const materialText = (course.materials || [])
+        .map(item => item.title)
+        .join(" ")
+        .toLowerCase();
 
-  content.innerHTML = "";
+      const searchMatch =
+        course.code.toLowerCase().includes(query) ||
+        course.name.toLowerCase().includes(query) ||
+        materialText.includes(query);
 
-  if (filtered.length === 0) {
-    content.innerHTML = "<p>No subjects found.</p>";
-    return;
-  }
-
-  filtered.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "subject-card";
-
-    const title = document.createElement("h3");
-    title.textContent = item.code;
-
-    const name = document.createElement("p");
-    name.textContent = item.name;
-
-    const button = document.createElement("button");
-    button.textContent = "Open Folder";
-
-    button.addEventListener("click", event => {
-      event.stopPropagation();
-
-      const folder = item.materials?.find(
-        material => material.type === "FOLDER"
-      );
-
-      if (folder) {
-        window.open(folder.url, "_blank", "noopener,noreferrer");
-      } else {
-        alert("Folder link is not available yet.");
-      }
+      return semesterMatch && searchMatch;
     });
 
-    card.append(title, name, button);
-    content.appendChild(card);
-  });
-}
+    resultCount.textContent =
+      `${filtered.length} subject(s) found`;
 
-semesterTabs.forEach(tab => {
-  tab.addEventListener("click", () => {
-    activeSemester = tab.dataset.semester;
-    renderMaterials();
+    emptyState.hidden = filtered.length !== 0;
+
+    filtered.forEach(course => {
+      const card = document.createElement("article");
+      card.className = "course-card";
+
+      const code = document.createElement("p");
+      code.className = "kicker";
+      code.textContent = course.code;
+
+      const name = document.createElement("h3");
+      name.textContent = course.name;
+
+      const materialList = document.createElement("div");
+      materialList.className = "material-list";
+
+      (course.materials || []).forEach(material => {
+        const link = document.createElement("a");
+
+        link.className = "primary-btn";
+        link.textContent =
+          material.type === "FOLDER"
+            ? "Open Folder →"
+            : material.title;
+
+        link.href = material.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        materialList.appendChild(link);
+      });
+
+      if (!course.materials || course.materials.length === 0) {
+        const unavailable = document.createElement("p");
+        unavailable.className = "muted";
+        unavailable.textContent = "Materials coming soon.";
+        materialList.appendChild(unavailable);
+      }
+
+      card.append(code, name, materialList);
+      results.appendChild(card);
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      activeSemester = tab.dataset.semester;
+
+      tabs.forEach(item => {
+        item.classList.remove("active");
+      });
+
+      tab.classList.add("active");
+      renderLibrary();
+    });
   });
+
+  searchInput.addEventListener("input", renderLibrary);
+
+  const year = document.getElementById("year");
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+  renderLibrary();
 });
-
-searchInput?.addEventListener("input", renderMaterials);
-
-renderMaterials();
