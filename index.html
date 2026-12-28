@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A free public study library for DUET EEE students. Find semester-wise notes, books, lab materials and previous questions.">
+  <meta name="theme-color" content="#10233f">
+  <title>DUET EEE Study Library | Free Academic Resources</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">E</span>
+        <span><strong>DUET EEE</strong><small>STUDY LIBRARY</small></span>
+      </a>
+      <nav>
+        <a href="#library">Library</a>
+        <a href="#about">About</a>
+        <a href="#contribute">Contribute</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">A STUDENT-POWERED KNOWLEDGE HUB</p>
+          <h1>Learn better.<br><span>Share knowledge.</span></h1>
+          <p class="hero-text">A simple, organized collection of study materials for DUET EEE students — all in one place.</p>
+          <a class="primary-btn" href="#library">Explore the library <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-card art-card-back"><span>EEE</span><b>Study resources</b></div>
+          <div class="art-card art-card-front"><div class="art-icon">⌁</div><b>Knowledge<br>for everyone.</b><small>NOTES · BOOKS · LABS</small></div>
+          <div class="art-orbit"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap library-section" id="library">
+      <div class="section-intro">
+        <div><p class="kicker">BROWSE RESOURCES</p><h2>Study library</h2><p class="muted">Choose your semester or search for a course and material.</p></div>
+        <span class="free-pill">100% FREE ACCESS</span>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search course code, subject or material..." autocomplete="off" aria-label="Search study materials">
+        <kbd>SEARCH</kbd>
+      </div>
+      <p class="search-status" id="resultCount" aria-live="polite">Browse all available subjects below.</p>
+
+      <div class="semester-tabs" role="tablist" aria-label="Choose semester">
+        <button class="tab active" data-semester="all" type="button">All semesters</button>
+        <button class="tab" data-semester="11" type="button">EEE 1.1</button>
+        <button class="tab" data-semester="12" type="button">EEE 1.2</button>
+      </div>
+
+      <div id="libraryResults" class="course-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-symbol">⌕</div><h3>No matching materials found</h3><p>Try another course code or subject name.</p>
+      </div>
+    </section>
+
+    <section class="feature-band" id="about">
+      <div class="wrap feature-inner">
+        <div><p class="kicker">MADE FOR STUDENTS</p><h2>Everything organized.<br>Learning made easier.</h2></div>
+        <div class="feature-list">
+          <article><span>01</span><div><b>Semester-wise library</b><p>Find materials grouped by semester and course.</p></div></article>
+          <article><span>02</span><div><b>Quick access</b><p>Open shared notes and documents from one place.</p></div></article>
+          <article><span>03</span><div><b>Community contribution</b><p>Help fellow students by sharing useful resources.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap contribute-section" id="contribute">
+      <div class="contribute-card">
+        <div><p class="kicker">GROW THE LIBRARY</p><h2>Have useful study materials?</h2><p class="muted">Contribute notes, books, lab resources or previous questions to help other students.</p></div>
+        <a class="secondary-btn" href="mailto:ADD_CONTACT_EMAIL_HERE">Contact library admin ↗</a>
+      </div>
+      <p class="disclaimer">This is an independent student resource and is not an official DUET website. Share only materials you have permission to distribute.</p>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><a class="brand footer-brand" href="#"><span class="brand-mark">E</span><span><strong>DUET EEE</strong><small>STUDY LIBRARY</small></span></a><p>Built to make learning resources easier to find and share.</p><span>© <span id="year"></span> DUET EEE Study Library</span></div></footer>
+
+  <script src="materials.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
